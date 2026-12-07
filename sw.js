@@ -1,5 +1,5 @@
 // Cambia la versión al modificar archivos para que los móviles descarguen la nueva versión
-const CACHE = 'text-v5';
+const CACHE = 'text-v6';
 const ASSETS = [
   './',
   'index.html',

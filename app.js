@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión de la app (se ve en la pantalla de inicio). Arreglos y ajustes: 0.1.x; novedades: 0.x.0.
-const APP_VERSION = '0.4.0';
+const APP_VERSION = '0.4.1';
 // Uso de la app en Vercel Analytics: es una sola página, así que cada función se cuenta como una
 // página virtual. Solo se envía el nombre de la función, nunca el contenido de los documentos.
 const track = (path) => { try { window.va?.('pageview', { path }); } catch (_) { /* sin analítica */ } };
@@ -808,11 +808,12 @@ function openExportSheet() {
       <div class="sheet" role="dialog" aria-modal="true" aria-label="Guardar como">
         <h2 class="sheet-title">Guardar como</h2>
         <p class="small muted">«${esc(fileBase())}»</p>
-        <div class="seg" role="group" aria-label="Dónde guardar">
-          ${[['device', 'Este dispositivo'], ['cloud', 'Nube']].map(([v, l]) =>
-            `<button type="button" data-dest="${v}" class="${exportDest === v ? 'on' : ''}" aria-pressed="${exportDest === v}">${l}</button>`).join('')}
+        <div class="dest-grid" role="group" aria-label="Dónde guardar">
+          ${[['device', 'save', 'Este dispositivo', isTouch ? 'Archivos, AirDrop, correo…' : 'En Descargas'],
+            ['cloud', 'cloud', 'CloudCTRL', Cloud.account ? 'En tu nube, cifrado' : 'Conecta tu cuenta']].map(([v, ic, l, sub]) =>
+            `<button type="button" class="dest ${exportDest === v ? 'on' : ''}" data-dest="${v}" aria-pressed="${exportDest === v}">${icon(ic, 22)}<b>${l}</b><small>${sub}</small></button>`).join('')}
         </div>
-        ${exportDest === 'cloud' ? '<p class="small muted">Se guarda como archivo en CloudCTRL, cifrado. Si vuelves a exportar en el mismo formato, se actualiza.</p>' : ''}
+        ${exportDest === 'cloud' ? '<p class="small muted">Si vuelves a guardar en el mismo formato, el archivo de CloudCTRL se actualiza.</p>' : ''}
         <div class="fmt-list">
           ${FORMATS.map((f) => `<button class="fmt" type="button" data-fmt="${f.id}"><b>${f.label}</b><span>${f.text}</span></button>`).join('')}
         </div>
